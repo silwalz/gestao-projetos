@@ -9,478 +9,127 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg: #fcfcfc;
-            --surface: #ffffff;
-            --text-primary: #0f0f11;
-            --text-secondary: #52525b;
-            --text-muted: #80808a;
-            --border: #e4e4e7;
-            --border-dark: #0f0f11;
-            --pill-bg: #f4f4f5;
-        }
-
+        :root { --bg: #fcfcfc; --surface: #ffffff; --text-primary: #0f0f11; --text-secondary: #52525b; --text-muted: #80808a; --border: #e4e4e7; --border-dark: #0f0f11; --pill-bg: #f4f4f5; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body { 
-            background-color: var(--bg); 
-            color: var(--text-primary); 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            line-height: 1.6; 
-            -webkit-font-smoothing: antialiased;
-            padding: 3rem 1.5rem;
-        }
-
-        .wrapper {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        /* Status Badge */
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.78rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            padding: 0.35rem 0.85rem;
-            border: 1px solid var(--border);
-            border-radius: 99px;
-            background: var(--surface);
-        }
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            background-color: #10b981;
-            border-radius: 50%;
-        }
-
-        /* Layout Assimétrico Grid */
-        .main-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 4rem;
-        }
-
-        @media (min-width: 900px) {
-            .main-layout {
-                grid-template-columns: 360px 1fr;
-                gap: 5rem;
-            }
-            .sidebar {
-                position: sticky;
-                top: 3rem;
-                height: fit-content;
-            }
-        }
-
-        /* Sidebar / Bio Left Column */
-        h1.name {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.8rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-            margin-bottom: 0.75rem;
-            color: var(--text-primary);
-        }
-
-        .title-role {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 1.75rem;
-        }
-
-        .bio-text {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            line-height: 1.75;
-            margin-bottom: 2rem;
-        }
-
-        .actions {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.8rem 1.2rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-black {
-            background: var(--text-primary);
-            color: #ffffff;
-            border: 1px solid var(--text-primary);
-        }
-        .btn-black:hover {
-            background: #27272a;
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-        }
-        .btn-outline:hover {
-            border-color: var(--border-dark);
-            background: var(--surface);
-        }
-
-        /* Content Right Column */
-        .section-header {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 2px solid var(--text-primary);
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-        }
-        .section-header .sub-count {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 400;
-            color: var(--text-muted);
-        }
-
-        /* Métricas Editorial */
-        .metrics-editorial {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem 1.5rem;
-            margin-bottom: 4.5rem;
-        }
-
-        .metric-item {
-            border-left: 2px solid var(--border-dark);
-            padding-left: 1rem;
-        }
-
-        .metric-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.75rem;
-            font-weight: 700;
-            line-height: 1;
-            letter-spacing: -0.03em;
-            margin-bottom: 0.4rem;
-        }
-
-        .metric-desc {
-            font-size: 0.825rem;
-            color: var(--text-secondary);
-            line-height: 1.4;
-        }
-
-        /* Editorial Cases List */
-        .cases-list {
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-            margin-bottom: 4.5rem;
-        }
-
-        .case-item {
-            padding-bottom: 2.5rem;
-            border-bottom: 1px solid var(--border);
-            transition: all 0.2s ease;
-        }
-
-        .case-item:last-child {
-            border-bottom: none;
-        }
-
-        .case-meta {
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            margin-bottom: 0.6rem;
-        }
-
-        .case-headline {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.45rem;
-            font-weight: 600;
-            line-height: 1.35;
-            margin-bottom: 0.75rem;
-        }
-
-        .case-headline a {
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .case-headline a:hover {
-            color: var(--text-muted);
-        }
-
-        .case-summary {
-            font-size: 0.925rem;
-            color: var(--text-secondary);
-            line-height: 1.65;
-            margin-bottom: 1.25rem;
-        }
-
-        .case-tags {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            background: var(--pill-bg);
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            font-weight: 500;
-            border: 1px solid #e4e4e7;
-        }
-
-        /* How I Work Section */
-        .process-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .process-step {
-            background: var(--surface);
-            padding: 1.25rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-        }
-
-        .step-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .step-name {
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .step-text {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        footer {
-            margin-top: 5rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
+        body { background-color: var(--bg); color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; padding: 3rem 1.5rem; }
+        .wrapper { max-width: 1100px; margin: 0 auto; }
+        .main-layout { display: grid; grid-template-columns: 1fr; gap: 4rem; }
+        @media (min-width: 900px) { .main-layout { grid-template-columns: 360px 1fr; gap: 5rem; } .sidebar { position: sticky; top: 3rem; height: fit-content; } }
+        h1.name { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.75rem; color: var(--text-primary); }
+        .title-role { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1.75rem; }
+        .bio-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 2rem; }
+        .actions { display: flex; flex-direction: column; gap: 0.75rem; }
+        .btn { display: inline-flex; align-items: center; justify-content: space-between; padding: 0.8rem 1.2rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; border-radius: 6px; transition: all 0.2s ease; }
+        .btn-black { background: var(--text-primary); color: #ffffff; border: 1px solid var(--text-primary); }
+        .btn-black:hover { background: #27272a; }
+        .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-outline:hover { border-color: var(--border-dark); background: var(--surface); }
+        .edu-note { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+        .edu-note strong { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .section-header { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; margin-bottom: 2rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--text-primary); display: flex; justify-content: space-between; align-items: baseline; }
+        .section-header .sub-count { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+        .disclaimer-note { font-size: 0.85rem; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--border-dark); padding: 0.85rem 1.1rem; border-radius: 4px; margin-bottom: 2rem; }
+        .metrics-editorial { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; margin-bottom: 4.5rem; }
+        .metric-item { border-left: 2px solid var(--border-dark); padding-left: 1rem; }
+        .metric-number { font-family: 'Playfair Display', serif; font-size: 2.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-bottom: 0.4rem; }
+        .metric-desc { font-size: 0.825rem; color: var(--text-secondary); line-height: 1.4; }
+        .cases-list { display: flex; flex-direction: column; gap: 2.5rem; margin-bottom: 4.5rem; }
+        .case-item { padding-bottom: 2.5rem; border-bottom: 1px solid var(--border); transition: all 0.2s ease; }
+        .case-item:last-child { border-bottom: none; }
+        .case-meta { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.6rem; }
+        .case-headline { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.35; margin-bottom: 0.75rem; }
+        .case-headline a { color: var(--text-primary); text-decoration: none; transition: color 0.2s ease; }
+        .case-headline a:hover { color: var(--text-muted); }
+        .case-summary { font-size: 0.925rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.25rem; }
+        .case-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .tag { font-size: 0.75rem; color: var(--text-secondary); background: var(--pill-bg); padding: 0.25rem 0.6rem; border-radius: 4px; font-weight: 500; border: 1px solid #e4e4e7; }
+        .process-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+        .process-step { background: var(--surface); padding: 1.25rem; border: 1px solid var(--border); border-radius: 6px; }
+        .step-num { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .step-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; }
+        .step-text { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+        footer { margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
     </style>
 </head>
 <body>
-
     <div class="wrapper">
-
         <div class="main-layout">
-            <!-- Left Column: Bio & Links -->
             <aside class="sidebar">
                 <h1 class="name">Silvia Walz</h1>
                 <div class="title-role">Gestão de Projetos | Operações, Relacionamento & Pesquisa</div>
-                
                 <p class="bio-text">
-                    Especialista em gestão de projetos, operações e relacionamento com clientes, com foco em estruturar fluxos de trabalho, alinhar expectativas e dar previsibilidade às entregas. Atuo na conexão entre negócio, operação, dados e times técnicos — combinando pesquisa quali-quanti, mapeamento de processos e automação para reduzir gargalos e sustentar resultados consistentes.
+                    Especialista em gestão de projetos, operações e relacionamento com clientes, com foco em estruturar fluxos de trabalho, alinhar expectativas e dar previsibilidade às entregas. Atuo na conexão entre negócio, operação, dados e times técnicos — combinando pesquisa quali-quanti, mapeamento de processos e automação para reduzir gargalos.
                 </p>
-
                 <div class="actions">
-                    <a href="Curriculo_Silvia_Walz.pdf" target="_blank" class="btn btn-black">
-                        <span>Baixar currículo (PDF)</span>
-                        <span>↓</span>
-                    </a>
-                    <a href="https://linkedin.com/in/silviawalz" target="_blank" class="btn btn-outline">
-                        <span>LinkedIn</span>
-                        <span>↗</span>
-                    </a>
-                    <a href="mailto:silvia.r.walz@gmail.com" class="btn btn-outline">
-                        <span>E-mail</span>
-                        <span>✉</span>
-                    </a>
+                    <a href="Curriculo_Silvia_Walz.pdf" target="_blank" class="btn btn-black"><span>Baixar currículo (PDF)</span><span>↓</span></a>
+                    <a href="https://linkedin.com/in/silviawalz" target="_blank" class="btn btn-outline"><span>LinkedIn</span><span>↗</span></a>
+                    <a href="mailto:silvia.r.walz@gmail.com" class="btn btn-outline"><span>E-mail</span><span>✉</span></a>
+                </div>
+                <div class="edu-note">
+                    <strong>Formação</strong>
+                    Mestre em Antropologia Social (UFSC) — pesquisa qualitativa, escuta de stakeholders e leitura de comportamento.
                 </div>
             </aside>
 
-            <!-- Right Column: Cases & Data -->
             <main class="content">
-                
-                <!-- Métricas -->
                 <section>
-                    <div class="section-header">
-                        <span>Impacto em números</span>
-                        <span class="sub-count">Métricas Chave</span>
+                    <div class="section-header"><span>Impacto em números</span><span class="sub-count">Métricas Chave</span></div>
+                    <div class="disclaimer-note">
+                        <strong>Nota de transparência:</strong> Os cases de mapeamento de processos, automação com n8n e governança refletem atuação real. Apenas o Case 01 (redução de churn na FlowLog B2B) é um estudo fictício para demonstrar método.
                     </div>
-
                     <div class="metrics-editorial">
-                        <div class="metric-item">
-                            <div class="metric-number">4.0 → 5.0</div>
-                            <div class="metric-desc">Evolução na avaliação de gestão e condução de projetos em 12 meses (NPS estável em 8.5–9.0)</div>
-                        </div>
-                        <div class="metric-item">
-                            <div class="metric-number">-64%</div>
-                            <div class="metric-desc">Redução no tempo de entrega entre demanda e execução (14 → 5 dias) via mapeamento de processos e critérios claros</div>
-                        </div>
-                        <div class="metric-item">
-                            <div class="metric-number">+100h</div>
-                            <div class="metric-desc">Economizadas/ano com automação de rituais de acompanhamento, atas e registros operacionais (n8n, Fireflies e ClickUp)</div>
-                        </div>
-                        <div class="metric-item">
-                            <div class="metric-number">100%</div>
-                            <div class="metric-desc">Conformidade nos critérios de entrada, qualidade e entrega para equipes multidisciplinares e clientes</div>
-                        </div>
+                        <div class="metric-item"><div class="metric-number">4.0 → 5.0</div><div class="metric-desc">Evolução na avaliação de gestão e condução de projetos em 12 meses (NPS estável em 8.5–9.0)</div></div>
+                        <div class="metric-item"><div class="metric-number">-64%</div><div class="metric-desc">Redução no tempo de entrega entre demanda e execução (14 → 5 dias) via mapeamento AS-IS/TO-BE</div></div>
+                        <div class="metric-item"><div class="metric-number">+100h</div><div class="metric-desc">Economizadas/ano com automação de rituais, atas e registros operacionais (n8n, Fireflies e ClickUp)</div></div>
+                        <div class="metric-item"><div class="metric-number">100%</div><div class="metric-desc">Conformidade nos critérios de entrada, qualidade e entrega para equipes e clientes</div></div>
                     </div>
                 </section>
 
-                <!-- Cases em Lista Editorial -->
                 <section>
-                    <div class="section-header">
-                        <span>Cases</span>
-                        <span class="sub-count">04 Trabalhos Selecionados</span>
-                    </div>
-
+                    <div class="section-header"><span>Cases</span><span class="sub-count">04 Trabalhos Selecionados</span></div>
                     <div class="cases-list">
-
                         <article class="case-item">
-                            <div class="case-meta">01 / Pesquisa & Experiência do Cliente</div>
-                            <h2 class="case-headline">
-                                <a href="case-churn-saas.html">Reduzindo o churn em 56% com diagnóstico quali-quanti, análise de dados e melhorias de jornada →</a>
-                            </h2>
-                            <p class="case-summary">
-                                Investigação das causas de cancelamento em operação SaaS B2B por meio de análise de comportamento (SQL), entrevistas com clientes e priorização de ações rápidas no onboarding e acompanhamento.
-                            </p>
-                            <div class="case-tags">
-                                <span class="tag">Pesquisa Quali-Quanti</span>
-                                <span class="tag">SQL</span>
-                                <span class="tag">Jornada do Cliente</span>
-                                <span class="tag">Priorização</span>
-                                <span class="tag">OKRs</span>
-                            </div>
+                            <div class="case-meta">01 / Pesquisa & Jornada do Cliente • Estudo Fictício</div>
+                            <h2 class="case-headline"><a href="case-churn-saas.html">Reduzindo cancelamentos em 56% com diagnóstico quali-quanti, dados e revisão do onboarding →</a></h2>
+                            <p class="case-summary">Estudo fictício sobre investigação de cancelamentos em operação B2B via SQL, entrevistas e priorização de melhorias no início da jornada.</p>
+                            <div class="case-tags"><span class="tag">Estudo Fictício</span><span class="tag">Pesquisa Quali-Quanti</span><span class="tag">SQL</span><span class="tag">Jornada</span><span class="tag">OKRs</span></div>
                         </article>
 
                         <article class="case-item">
                             <div class="case-meta">02 / Gestão de Projetos & Processos</div>
-                            <h2 class="case-headline">
-                                <a href="case-mapeamento-processos.html">Acelerando entregas em 64% com mapeamento AS-IS / TO-BE e regras de fluxo no Bizagi →</a>
-                            </h2>
-                            <p class="case-summary">
-                                Reestruturação do fluxo de entrada, triagem e entrega de projetos e estudos no Bizagi (BPMN 2.0), eliminando retrabalhos, alinhando prazos e definindo critérios claros entre áreas.
-                            </p>
-                            <div class="case-tags">
-                                <span class="tag">Bizagi (BPMN 2.0)</span>
-                                <span class="tag">Gestão de Fluxo</span>
-                                <span class="tag">Escopo & Critérios</span>
-                                <span class="tag">Jira</span>
-                            </div>
+                            <h2 class="case-headline"><a href="case-mapeamento-processos.html">Acelerando entregas em 64% com mapeamento AS-IS / TO-BE e regras de fluxo no Bizagi →</a></h2>
+                            <p class="case-summary">Reestruturação do fluxo de entrada, triagem e entrega de projetos e estudos no Bizagi (BPMN 2.0), eliminando retrabalhos e alinhando prazos entre áreas.</p>
+                            <div class="case-tags"><span class="tag">Bizagi (BPMN 2.0)</span><span class="tag">Gestão de Fluxo</span><span class="tag">Escopo & Critérios</span><span class="tag">Jira</span></div>
                         </article>
 
                         <article class="case-item">
                             <div class="case-meta">03 / Operações, Product Ops & Automação</div>
-                            <h2 class="case-headline">
-                                <a href="case-automacao-rituais.html">Automação de rituais de acompanhamento economizando +100 horas/ano com n8n e IA →</a>
-                            </h2>
-                            <p class="case-summary">
-                                Integração entre Fireflies.ai, n8n e ClickUp para automatizar atas de reunião, registro de horas e distribuição de encaminhamentos (action items) sem trabalho manual repetitivo.
-                            </p>
-                            <div class="case-tags">
-                                <span class="tag">Product Ops</span>
-                                <span class="tag">n8n</span>
-                                <span class="tag">ClickUp</span>
-                                <span class="tag">Fireflies.ai</span>
-                                <span class="tag">Automação</span>
-                            </div>
+                            <h2 class="case-headline"><a href="case-automacao-rituais.html">Automação de rituais de acompanhamento economizando +100 horas/ano com n8n e IA →</a></h2>
+                            <p class="case-summary">Integração entre Fireflies.ai, n8n e ClickUp para automatizar atas de reunião, registro de horas e distribuição de encaminhamentos (action items).</p>
+                            <div class="case-tags"><span class="tag">Product Ops</span><span class="tag">n8n</span><span class="tag">ClickUp</span><span class="tag">Fireflies.ai</span><span class="tag">Automação</span></div>
                         </article>
 
                         <article class="case-item">
                             <div class="case-meta">04 / Governança & Qualidade de Entrega</div>
-                            <h2 class="case-headline">
-                                <a href="case-padronizacao-governanca.html">Padronização de entregas, SLAs e gestão de conhecimento para escalar operações →</a>
-                            </h2>
-                            <p class="case-summary">
-                                Implementação de checklists de qualidade, padrões de briefing, critérios de revisão pré-entrega e rituais de lições aprendidas (post-mortem) centralizados em Wiki e ClickUp.
-                            </p>
-                            <div class="case-tags">
-                                <span class="tag">Governança</span>
-                                <span class="tag">ClickUp</span>
-                                <span class="tag">Documentação / Wiki</span>
-                                <span class="tag">Qualidade & SLA</span>
-                            </div>
+                            <h2 class="case-headline"><a href="case-padronizacao-governanca.html">Padronização de entregas, SLAs e gestão de conhecimento para escalar operações →</a></h2>
+                            <p class="case-summary">Implementação de checklists de qualidade, padrões de briefing, critérios de revisão pré-entrega e rituais de lições aprendidas em Wiki e ClickUp.</p>
+                            <div class="case-tags"><span class="tag">Governança</span><span class="tag">ClickUp</span><span class="tag">Documentação / Wiki</span><span class="tag">Qualidade & SLA</span></div>
                         </article>
-
                     </div>
                 </section>
 
-                <!-- Processo de Trabalho -->
                 <section>
-                    <div class="section-header">
-                        <span>Framework de trabalho</span>
-                        <span class="sub-count">Metodologia</span>
-                    </div>
-
+                    <div class="section-header"><span>Framework de trabalho</span><span class="sub-count">Metodologia</span></div>
                     <div class="process-list">
-                        <div class="process-step">
-                            <div class="step-num">01</div>
-                            <div class="step-name">Diagnóstico, Escuta & Pesquisa</div>
-                            <div class="step-text">Entrevistas com clientes e stakeholders, pesquisa quali-quanti, mapeamento de processos (AS-IS/TO-BE) e leitura de dados para entender gargalos reais.</div>
-                        </div>
-                        <div class="process-step">
-                            <div class="step-num">02</div>
-                            <div class="step-name">Planejamento, Escopo & Priorização</div>
-                            <div class="step-text">Definição de escopo, prazos, critérios de entrada e saída, gestão de riscos e priorização orientada a impacto e capacidade operacional.</div>
-                        </div>
-                        <div class="process-step">
-                            <div class="step-num">03</div>
-                            <div class="step-name">Execução, Rituais & Relacionamento</div>
-                            <div class="step-text">Acompanhamento de cronogramas, condução de rituais (Scrum/Kanban), alinhamento contínuo com clientes e comunicação clara entre áreas.</div>
-                        </div>
-                        <div class="process-step">
-                            <div class="step-num">04</div>
-                            <div class="step-name">Monitoramento, Qualidade & Evolução</div>
-                            <div class="step-text">Acompanhamento de KPIs, NPS e SLAs via dashboards (Looker Studio/SQL), checklists de entrega e rituais de lições aprendidas (post-mortem).</div>
-                        </div>
+                        <div class="process-step"><div class="step-num">01</div><div class="step-name">Diagnóstico, Escuta & Pesquisa</div><div class="step-text">Entrevistas com clientes e stakeholders, pesquisa quali-quanti, mapeamento AS-IS/TO-BE e leitura de dados para identificar gargalos.</div></div>
+                        <div class="process-step"><div class="step-num">02</div><div class="step-name">Planejamento, Escopo & Priorização</div><div class="step-text">Definição de escopo, prazos, critérios de entrada/saída, gestão de riscos e priorização orientada a impacto e capacidade.</div></div>
+                        <div class="process-step"><div class="step-num">03</div><div class="step-name">Execução, Rituais & Relacionamento</div><div class="step-text">Acompanhamento de cronogramas, rituais (Scrum/Kanban), alinhamento contínuo com clientes e comunicação clara entre áreas.</div></div>
+                        <div class="process-step"><div class="step-num">04</div><div class="step-name">Monitoramento, Qualidade & Evolução</div><div class="step-text">Acompanhamento de KPIs, NPS e SLAs em dashboards (Looker Studio/SQL), checklists de entrega e lições aprendidas.</div></div>
                     </div>
                 </section>
-
             </main>
         </div>
-
-        <footer>
-            <span>© Silvia Walz — Gestão de Projetos, Operações & Relacionamento</span>
-            <span>Jaraguá do Sul / SC • Brasil</span>
-        </footer>
+        <footer><span>© Silvia Walz — Gestão de Projetos, Operações & Relacionamento</span><span>Jaraguá do Sul / SC • Brasil</span></footer>
     </div>
-
 </body>
 </html>
