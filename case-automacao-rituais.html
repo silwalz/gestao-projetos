@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automação de Rituais de Acompanhamento | Silvia Walz</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fcfcfc;
+            --surface: #ffffff;
+            --text-primary: #0f0f11;
+            --text-secondary: #52525b;
+            --text-muted: #80808a;
+            --border: #e4e4e7;
+            --border-dark: #0f0f11;
+            --pill-bg: #f4f4f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.75; padding: 3rem 1.5rem; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 820px; margin: 0 auto; }
+        
+        .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 2.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); transition: all 0.2s ease; }
+        .back-link:hover { border-color: var(--border-dark); }
+        
+        .case-category { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+        
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 3rem; font-size: 0.85rem; }
+        .meta-item strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.2rem; }
+        .meta-item span { color: var(--text-primary); font-weight: 500; }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; margin: 2.75rem 0 1rem 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-dark); }
+        p, li { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.1rem; }
+        ul, ol { padding-left: 1.25rem; margin-bottom: 1.25rem; }
+
+        .image-container { margin: 2rem 0; text-align: center; }
+        .image-container img { width: 100%; max-width: 800px; border-radius: 6px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .image-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem; font-style: italic; }
+
+        table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.875rem; }
+        th, td { border: 1px solid var(--border); padding: 0.75rem 1rem; text-align: left; }
+        th { background: var(--pill-bg); font-weight: 600; color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="./" class="back-link">← Voltar para o Portfólio</a>
+        
+        <div class="case-category">02 / Operações, Product Ops & Automação</div>
+        <h1>Automação de rituais de acompanhamento economizando +100 horas/ano com n8n e IA</h1>
+        
+        <div class="meta-grid">
+            <div class="meta-item"><strong>Atuação</strong><span>Operações & Product Ops</span></div>
+            <div class="meta-item"><strong>Foco</strong><span>Eficiência Operacional, Rituais & Relacionamento</span></div>
+            <div class="meta-item"><strong>Ferramentas</strong><span>n8n, Fireflies.ai, ClickUp, Google Drive, APIs</span></div>
+        </div>
+
+        <h2>1. Contexto & Gargalo Operacional</h2>
+        <p>A rotina de atendimento e acompanhamento de contas dependia de reuniões frequentes com clientes. Após cada encontro, era preciso organizar anotações e registrar encaminhamentos (action items) manualmente. Esse processo descentralizado consumia tempo do time e gerava perda de histórico entre áreas.</p>
+
+        <h2>2. Mapeamento da Rotina (AS-IS)</h2>
+        <p>Mapeei o fluxo pós-reunião acompanhando a rotina operacional da equipe. Em vez de automatizar sem critério, separei as tarefas repetitivas e padronizáveis (capturar, estruturar e registrar informações) das frentes que exigiam julgamento humano (alinhamento de expectativas, priorização e condução estratégica com o cliente).</p>
+
+        <h2>3. Arquitetura do Fluxo & Regras Operacionais</h2>
+        <ul>
+            <li><strong>Registro & Síntese (Fireflies.ai):</strong> Gravação, transcrição automática e estruturação inteligente dos tópicos discutidos, decisões e próximos passos.</li>
+            <li><strong>Orquestração & Roteamento (n8n):</strong> Roda em horários agendados, busca as transcrições no Fireflies, trata o conteúdo com JavaScript e gera um arquivo de texto.</li>
+            <li><strong>Gestão & Rastreabilidade (ClickUp):</strong> O arquivo é salvo no Google Drive e um comentário é criado na tarefa do ClickUp, deixando o histórico acessível para atendimento e operação.</li>
+        </ul>
+
+        <!-- Imagem do Fluxo n8n -->
+        <div class="image-container">
+            <img src="fluxo-n8n.png" alt="Fluxo de automação construído no n8n">
+            <div class="image-caption">Figura 1: Orquestração do fluxo operacional no n8n integrando Fireflies.ai, Google Drive e ClickUp via APIs.</div>
+        </div>
+
+        <h2>4. Resultados & Impacto na Operação</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Indicador</th>
+                    <th>Antes</th>
+                    <th>Depois</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Trabalho manual pós-reunião</strong></td>
+                    <td>Manual</td>
+                    <td><strong>Automático</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Capacidade recuperada</strong></td>
+                    <td>Tempo gasto com registro</td>
+                    <td><strong>+100h/ano liberadas no time (estimativa)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Onde fica o histórico</strong></td>
+                    <td>Disperso</td>
+                    <td><strong>Drive e ClickUp</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <a href="./" class="back-link">← Voltar para o Portfólio</a>
+        </div>
+    </div>
+</body>
+</html>
